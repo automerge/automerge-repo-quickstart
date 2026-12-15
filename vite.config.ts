@@ -12,9 +12,4 @@ export default defineConfig({
   },
 
   plugins: [wasm(), react()],
-
-  worker: {
-    format: "es",
-    plugins: () => [wasm()],
-  },
 });
