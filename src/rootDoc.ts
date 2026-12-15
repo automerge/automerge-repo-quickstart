@@ -29,6 +29,6 @@ export const getOrCreateRoot = async (repo: Repo) => {
 
   // Otherwise create one and store its URL
   const root = await repo.create<RootDocument>({ taskLists: [] });
-  setRootDocUrl(root.url);
+  localStorage.setItem(ROOT_DOC_URL_KEY, root.url);
   return root;
 };
