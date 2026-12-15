@@ -14,7 +14,7 @@ export interface TaskList {
 }
 
 // A helper function to consistently initialize a task list.
-export function initTaskList() {
+export function initTaskList(): TaskList {
   return {
     title: `TODO: ${new Date().toLocaleString()}`,
     tasks: [{ done: false, title: "" }],
