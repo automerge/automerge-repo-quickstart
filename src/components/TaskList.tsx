@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { type AutomergeUrl, updateText } from "@automerge/react";
+import { useDocument } from "../repo";
 
 export interface Task {
   id: string;
@@ -19,39 +20,42 @@ export function initTaskList(): TaskList {
   };
 }
 
-export function TaskList({ taskList }: { taskList: TaskList }) {
-  const [tasks, setTasks] = useState(taskList.tasks);
+export function TaskList({ docUrl }: { docUrl: AutomergeUrl }) {
+  const [doc, changeDoc] = useDocument<TaskList>(docUrl, {
+    // This hooks the `useDocument` into React's Suspense infrastructure so the whole component
+    // only renders once the document is loaded
+    suspense: true,
+  });
 
   return (
     <>
       <button
         type="button"
         onClick={() => {
-          setTasks([
-            ...tasks,
-            {
+          changeDoc((d) =>
+            d.tasks.unshift({
               id: crypto.randomUUID(),
               title: "",
               done: false,
-            },
-          ]);
+            }),
+          );
         }}
       >
         <b>+</b> New task
       </button>
 
       <div id="task-list">
-        {tasks.map(({ id, title, done }) => (
+        {doc.tasks.map(({ id, title, done }) => (
           <div className="task" key={id}>
             <input
               type="checkbox"
               checked={done}
               onChange={() =>
-                setTasks(
-                  tasks.map((task) =>
-                    task.id === id ? { ...task, done: !task.done } : task,
-                  ),
-                )
+                changeDoc((d) => {
+                  // Find the task by id, as other changes may have moved it
+                  const task = d.tasks.find((t) => t.id === id);
+                  if (task) task.done = !task.done;
+                })
               }
             />
 
@@ -60,11 +64,10 @@ export function TaskList({ taskList }: { taskList: TaskList }) {
               placeholder="What needs doing?"
               value={title}
               onChange={(e) =>
-                setTasks(
-                  tasks.map((task) =>
-                    task.id === id ? { ...task, title: e.target.value } : task,
-                  ),
-                )
+                changeDoc((d) => {
+                  const index = d.tasks.findIndex((t) => t.id === id);
+                  updateText(d, ["tasks", index, "title"], e.target.value);
+                })
               }
               style={done ? { textDecoration: "line-through" } : {}}
             />

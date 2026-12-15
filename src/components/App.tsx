@@ -1,8 +1,11 @@
 import automergeLogo from "/automerge.png";
 import "@picocss/pico/css/pico.min.css";
+import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
+import { type AutomergeUrl } from "@automerge/react";
 import { TaskList } from "./TaskList";
 
-function App({ taskList }: { taskList: TaskList }) {
+function App({ docUrl }: { docUrl: AutomergeUrl }) {
   return (
     <>
       <header>
@@ -12,11 +15,24 @@ function App({ taskList }: { taskList: TaskList }) {
         </h1>
       </header>
 
-      <main>
-        <div className="task-list">
-          <TaskList taskList={taskList} />
-        </div>
-      </main>
+      {/* Only the documents are inside these boundaries, so the rest of the
+          page still shows while they load or if they fail */}
+      <ErrorBoundary
+        fallback={
+          <div>
+            Couldn't load a document.{" "}
+            <button onClick={() => window.location.reload()}>Reload</button>
+          </div>
+        }
+      >
+        <Suspense fallback={<div>Loading a document...</div>}>
+          <main>
+            <div className="task-list">
+              <TaskList docUrl={docUrl} />
+            </div>
+          </main>
+        </Suspense>
+      </ErrorBoundary>
 
       <footer>
         <p className="footer-copy">

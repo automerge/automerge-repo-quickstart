@@ -5,7 +5,7 @@ import "./index.css";
 
 import { initTaskList, type TaskList } from "./components/TaskList.tsx";
 import { type DocHandle, isValidAutomergeUrl } from "@automerge/react";
-import { repo } from "./repo.ts";
+import { repo, RepoProvider } from "./repo.ts";
 
 // Add the repo to the global window object so it can be accessed in the browser console
 // This is useful for debugging and testing purposes.
@@ -31,6 +31,8 @@ if (isValidAutomergeUrl(locationHash)) {
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App taskList={initTaskList()} />
+    <RepoProvider value={repo}>
+      <App docUrl={window.handle.url} />
+    </RepoProvider>
   </React.StrictMode>,
 );
