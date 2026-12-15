@@ -1,5 +1,6 @@
 import React from "react";
-import { useDocument, AutomergeUrl, useRepo } from "@automerge/react";
+import { AutomergeUrl } from "@automerge/react";
+import { useDocument, useRepo } from "../repo";
 import { TaskList } from "./TaskList";
 
 import { RootDocument } from "../rootDoc";
@@ -32,9 +33,9 @@ export const DocumentList: React.FC<{
     });
   }, [selectedDocument, changeDoc]);
 
-  const handleNewDocument = () => {
-    const newTaskList = repo.create<TaskList>(initTaskList());
-    changeDoc((d) => d.taskLists.push(newTaskList.url));
+  const handleNewDocument = async () => {
+    const newTaskList = await repo.create<TaskList>(initTaskList());
+    await changeDoc((d) => d.taskLists.push(newTaskList.url));
     onSelectDocument(newTaskList.url);
   };
 

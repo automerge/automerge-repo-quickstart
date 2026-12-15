@@ -1,6 +1,7 @@
 import "@picocss/pico/css/pico.min.css";
 import "../index.css";
-import { AutomergeUrl, useDocument, updateText } from "@automerge/react";
+import { AutomergeUrl, updateText } from "@automerge/react";
+import { useDocument } from "../repo";
 
 export interface Task {
   title: string;

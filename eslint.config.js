@@ -16,5 +16,26 @@ export default defineConfig([
       reactRefresh.configs.vite(),
     ],
     languageOptions: { globals: globals.browser },
+    rules: {
+      // Use the typed hooks from src/repo.ts instead
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@automerge/react",
+              importNames: [
+                "useRepo",
+                "useDocument",
+                "useDocuments",
+                "useDocHandle",
+                "useDocHandles",
+                "usePresence",
+              ],
+            },
+          ],
+        },
+      ],
+    },
   },
 ]);
