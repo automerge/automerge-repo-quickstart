@@ -12,14 +12,6 @@ export interface TaskList {
   tasks: Task[];
 }
 
-// A helper function to consistently initialize a task list.
-export function initTaskList() {
-  return {
-    title: `TODO: ${new Date().toLocaleString()}`,
-    tasks: [{ done: false, title: "" }],
-  };
-}
-
 export const TaskList: React.FC<{
   docUrl: AutomergeUrl;
 }> = ({ docUrl }) => {

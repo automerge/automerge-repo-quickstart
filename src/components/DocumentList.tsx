@@ -1,9 +1,17 @@
 import React from "react";
 import { useDocument, AutomergeUrl, useRepo } from "@automerge/react";
-import { initTaskList, TaskList } from "./TaskList";
+import { TaskList } from "./TaskList";
 
 import { RootDocument } from "../rootDoc";
 import { useEffect } from "react";
+
+// A helper function to consistently initialize a task list.
+function initTaskList() {
+  return {
+    title: `TODO: ${new Date().toLocaleString()}`,
+    tasks: [{ done: false, title: "" }],
+  };
+}
 
 export const DocumentList: React.FC<{
   docUrl: AutomergeUrl;
