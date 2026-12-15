@@ -2,10 +2,16 @@ import automergeLogo from "/automerge.png";
 import "@picocss/pico/css/pico.min.css";
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { type AutomergeUrl } from "@automerge/react";
+import { isValidAutomergeUrl, type AutomergeUrl } from "@automerge/react";
 import { TaskList } from "./TaskList";
+import { DocumentList } from "./DocumentList";
+import { useHash } from "react-use";
 
 function App({ docUrl }: { docUrl: AutomergeUrl }) {
+  const [hash, setHash] = useHash();
+  const cleanHash = hash.slice(1); // Remove the leading '#'
+  const selectedDocUrl = isValidAutomergeUrl(cleanHash) ? cleanHash : null;
+
   return (
     <>
       <header>
@@ -27,8 +33,13 @@ function App({ docUrl }: { docUrl: AutomergeUrl }) {
       >
         <Suspense fallback={<div>Loading a document...</div>}>
           <main>
+            <DocumentList
+              docUrl={docUrl}
+              onSelectDocument={(url) => setHash(url ?? "")}
+              selectedDocument={selectedDocUrl}
+            />
             <div className="task-list">
-              <TaskList docUrl={docUrl} />
+              {selectedDocUrl ? <TaskList docUrl={selectedDocUrl} /> : null}
             </div>
           </main>
         </Suspense>
