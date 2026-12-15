@@ -6,6 +6,10 @@ export type RootDocument = {
   taskLists: AutomergeUrl[];
 };
 
+export const setRootDocUrl = (url: AutomergeUrl): void => {
+  localStorage.setItem(ROOT_DOC_URL_KEY, url);
+};
+
 export const getOrCreateRoot = async (repo: Repo): Promise<AutomergeUrl> => {
   // Check if we already have a root document
   const existingUrl = localStorage.getItem(ROOT_DOC_URL_KEY);
