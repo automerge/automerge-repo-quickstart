@@ -1,6 +1,6 @@
 import { AutomergeUrl, Repo } from "@automerge/react";
 
-const ROOT_DOC_URL_KEY = "root-doc-url-v3";
+const ROOT_DOC_URL_KEY = "root-doc-url";
 
 export type RootDocument = {
   taskLists: AutomergeUrl[];
@@ -8,10 +8,6 @@ export type RootDocument = {
 
 export const setRootDocUrl = (url: AutomergeUrl): void => {
   localStorage.setItem(ROOT_DOC_URL_KEY, url);
-};
-
-export const clearRootDocUrl = (): void => {
-  localStorage.removeItem(ROOT_DOC_URL_KEY);
 };
 
 export const getOrCreateRoot = async (repo: Repo) => {
