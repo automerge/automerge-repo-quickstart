@@ -13,7 +13,8 @@ export default defineConfig([
       js.configs.recommended,
       tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite(),
+      // initTaskList is a plain function exported alongside the TaskList component
+      reactRefresh.configs.vite({ allowExportNames: ["initTaskList"] }),
     ],
     languageOptions: { globals: globals.browser },
   },
