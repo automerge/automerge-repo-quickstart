@@ -29,7 +29,7 @@ $ pnpm dev
 
 Navigate to http://localhost:5173 to see the app running.
 
-You'll notice the URL change to append a hash with an Automerge document ID, e.g.:
+Create or open a task list and you'll notice the URL change to append a hash with its Automerge document URL, e.g.:
 
 `http://localhost:5173/#automerge:8SEjaEBFDZr5n4HzGQ312TWfhoq`
 
