@@ -10,15 +10,15 @@ export const setRootDocUrl = (url: AutomergeUrl): void => {
   localStorage.setItem(ROOT_DOC_URL_KEY, url);
 };
 
+export const clearRootDocUrl = (): void => {
+  localStorage.removeItem(ROOT_DOC_URL_KEY);
+};
+
 export const getOrCreateRoot = async (repo: Repo) => {
   // Load the root document if we already have one
   const existingUrl = localStorage.getItem(ROOT_DOC_URL_KEY);
   if (existingUrl) {
-    try {
-      return await repo.find<RootDocument>(existingUrl as AutomergeUrl);
-    } catch (e) {
-      console.warn("Couldn't load root document, creating a new one", e);
-    }
+    return repo.find<RootDocument>(existingUrl as AutomergeUrl);
   }
 
   // Otherwise create one and store its URL
