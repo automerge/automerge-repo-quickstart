@@ -19,10 +19,13 @@ declare global {
 }
 window.repo = repo;
 
+const root = ReactDOM.createRoot(document.getElementById("root")!);
+root.render(<div>Loading your account...</div>);
+
 // Either find or create the root document
 window.handle = await getOrCreateRoot(repo);
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+root.render(
   <React.StrictMode>
     <RepoProvider value={repo}>
       <ErrorBoundary fallback={<div>Something went wrong</div>}>
