@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./components/App.tsx";
 import "./index.css";
@@ -7,8 +7,6 @@ import { initTaskList } from "./components/TaskList.tsx";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Suspense fallback={<div>Loading a document...</div>}>
-      <App taskList={initTaskList()} />
-    </Suspense>
+    <App taskList={initTaskList()} />
   </React.StrictMode>,
 );

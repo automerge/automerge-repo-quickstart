@@ -17,5 +17,12 @@ export default defineConfig([
       reactRefresh.configs.vite({ allowExportNames: ["initTaskList"] }),
     ],
     languageOptions: { globals: globals.browser },
+    rules: {
+      // Mark imports that are only used as types with `type`
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { fixStyle: "inline-type-imports" },
+      ],
+    },
   },
 ]);

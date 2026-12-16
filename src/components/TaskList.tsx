@@ -1,8 +1,7 @@
-import "@picocss/pico/css/pico.min.css";
-import "../index.css";
 import { useState } from "react";
 
 export interface Task {
+  id: string;
   title: string;
   done: boolean;
 }
@@ -16,13 +15,11 @@ export interface TaskList {
 export function initTaskList(): TaskList {
   return {
     title: `TODO: ${new Date().toLocaleString()}`,
-    tasks: [{ done: false, title: "" }],
+    tasks: [{ id: crypto.randomUUID(), done: false, title: "" }],
   };
 }
 
-export const TaskList: React.FC<{
-  taskList: TaskList;
-}> = ({ taskList }) => {
+export function TaskList({ taskList }: { taskList: TaskList }) {
   const [tasks, setTasks] = useState(taskList.tasks);
 
   return (
@@ -33,6 +30,7 @@ export const TaskList: React.FC<{
           setTasks([
             ...tasks,
             {
+              id: crypto.randomUUID(),
               title: "",
               done: false,
             },
@@ -43,15 +41,15 @@ export const TaskList: React.FC<{
       </button>
 
       <div id="task-list">
-        {tasks?.map(({ title, done }, index) => (
-          <div className="task" key={index}>
+        {tasks.map(({ id, title, done }) => (
+          <div className="task" key={id}>
             <input
               type="checkbox"
               checked={done}
               onChange={() =>
                 setTasks(
-                  tasks.map((task, i) =>
-                    i === index ? { ...task, done: !task.done } : task,
+                  tasks.map((task) =>
+                    task.id === id ? { ...task, done: !task.done } : task,
                   ),
                 )
               }
@@ -60,11 +58,11 @@ export const TaskList: React.FC<{
             <input
               type="text"
               placeholder="What needs doing?"
-              value={title || ""}
+              value={title}
               onChange={(e) =>
                 setTasks(
-                  tasks.map((task, i) =>
-                    i === index ? { ...task, title: e.target.value } : task,
+                  tasks.map((task) =>
+                    task.id === id ? { ...task, title: e.target.value } : task,
                   ),
                 )
               }
@@ -75,4 +73,4 @@ export const TaskList: React.FC<{
       </div>
     </>
   );
-};
+}
