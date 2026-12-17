@@ -22,8 +22,8 @@ function App({ docUrl }: { docUrl: AutomergeUrl }) {
         </h1>
       </header>
 
-      {/* Only the documents are inside the error boundary, so the account
-          buttons in the footer still work if a document fails to load */}
+      {/* Only the documents are inside these boundaries, so the rest of the
+          page still shows while they load or if they fail */}
       <ErrorBoundary
         fallback={
           <div>
