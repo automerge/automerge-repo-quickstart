@@ -1,9 +1,9 @@
-import React from "react";
-import { AutomergeUrl } from "@automerge/react";
+import type React from "react";
+import type { AutomergeUrl } from "@automerge/react";
 import { useDocument, useRepo } from "../repo";
-import { initTaskList, TaskList } from "./TaskList";
+import { initTaskList, type TaskList } from "./TaskList";
 
-import { RootDocument } from "../rootDoc";
+import type { RootDocument } from "../rootDoc";
 import { useEffect } from "react";
 
 export const DocumentList: React.FC<{

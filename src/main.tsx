@@ -4,9 +4,9 @@ import { ErrorBoundary } from "react-error-boundary";
 import App from "./components/App.tsx";
 import "./index.css";
 
-import { DocHandle } from "@automerge/react";
+import type { DocHandle } from "@automerge/react";
 import { repo, RepoProvider } from "./repo.ts";
-import { getOrCreateRoot, RootDocument } from "./rootDoc.ts";
+import { getOrCreateRoot, type RootDocument } from "./rootDoc.ts";
 
 // Add the repo to the global window object so it can be accessed in the browser console
 // This is useful for debugging and testing purposes.

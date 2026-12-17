@@ -1,4 +1,4 @@
-import { AutomergeUrl, DocHandle, Repo } from "@automerge/react";
+import type { AutomergeUrl, DocHandle, Repo } from "@automerge/react";
 
 const ROOT_DOC_URL_KEY = "root-doc-url";
 
