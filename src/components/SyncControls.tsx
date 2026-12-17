@@ -1,13 +1,8 @@
 import { useState } from "react";
-import type React from "react";
 import { type AutomergeUrl, isValidAutomergeUrl } from "@automerge/react";
 import { setRootDocUrl } from "../rootDoc";
 
-interface SyncControlsProps {
-  docUrl: AutomergeUrl;
-}
-
-export const SyncControls: React.FC<SyncControlsProps> = ({ docUrl }) => {
+export function SyncControls({ docUrl }: { docUrl: AutomergeUrl }) {
   const [showImportDialog, setShowImportDialog] = useState(false);
   const [importUrl, setImportUrl] = useState("");
   const [error, setError] = useState("");
@@ -64,4 +59,4 @@ export const SyncControls: React.FC<SyncControlsProps> = ({ docUrl }) => {
       )}
     </div>
   );
-};
+}

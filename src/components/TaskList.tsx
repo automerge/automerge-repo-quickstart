@@ -1,4 +1,3 @@
-import type React from "react";
 import { type AutomergeUrl, updateText } from "@automerge/react";
 import { useDocument } from "../repo";
 
@@ -21,11 +20,9 @@ export function initTaskList(): TaskList {
   };
 }
 
-export const TaskList: React.FC<{
-  docUrl: AutomergeUrl;
-}> = ({ docUrl }) => {
+export function TaskList({ docUrl }: { docUrl: AutomergeUrl }) {
   const [doc, changeDoc] = useDocument<TaskList>(docUrl, {
-    // This hooks the `useDocument` into reacts suspense infrastructure so the whole component
+    // This hooks the `useDocument` into React's Suspense infrastructure so the whole component
     // only renders once the document is loaded
     suspense: true,
   });
@@ -48,14 +45,16 @@ export const TaskList: React.FC<{
       </button>
 
       <div id="task-list">
-        {doc.tasks.map(({ id, title, done }, index) => (
+        {doc.tasks.map(({ id, title, done }) => (
           <div className="task" key={id}>
             <input
               type="checkbox"
               checked={done}
               onChange={() =>
                 changeDoc((d) => {
-                  d.tasks[index].done = !d.tasks[index].done;
+                  // Find the task by id, as other changes may have moved it
+                  const task = d.tasks.find((t) => t.id === id);
+                  if (task) task.done = !task.done;
                 })
               }
             />
@@ -63,9 +62,10 @@ export const TaskList: React.FC<{
             <input
               type="text"
               placeholder="What needs doing?"
-              value={title || ""}
+              value={title}
               onChange={(e) =>
                 changeDoc((d) => {
+                  const index = d.tasks.findIndex((t) => t.id === id);
                   updateText(d, ["tasks", index, "title"], e.target.value);
                 })
               }
@@ -76,4 +76,4 @@ export const TaskList: React.FC<{
       </div>
     </>
   );
-};
+}
