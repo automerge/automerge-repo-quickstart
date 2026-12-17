@@ -186,17 +186,17 @@ importers:
   .:
     dependencies:
       '@automerge/automerge-repo-subduction':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2
       '@automerge/automerge-repo-subduction-network-websocket':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(@automerge/automerge-repo-subduction@3.0.0-rc.1)(@automerge/automerge-repo@3.0.0-rc.1)
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(@automerge/automerge-repo-subduction@3.0.0-rc.2)(@automerge/automerge-repo@3.0.0-rc.2)
       '@automerge/automerge-repo-subduction-storage-indexeddb':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(@automerge/automerge-repo-subduction@3.0.0-rc.1)
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(@automerge/automerge-repo-subduction@3.0.0-rc.2)
       '@automerge/react':
-        specifier: 3.0.0-rc.1
-        version: 3.0.0-rc.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 3.0.0-rc.2
+        version: 3.0.0-rc.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@automerge/subduction':
         specifier: 0.29.0-automerge-repo-niceties.1
         version: 0.29.0-automerge-repo-niceties.1
@@ -255,39 +255,39 @@ importers:
 
 packages:
 
-  '@automerge/automerge-repo-react-hooks@3.0.0-rc.1':
-    resolution: {integrity: sha512-n9g7fA38lJmgB8LJZU3FQOqrn3r3s6JWyJKF7ExuAVJmIHAW5Q+bI5LuNhwtBCVI43nMjR+8ZlsR5p62JgcV0A==}
+  '@automerge/automerge-repo-react-hooks@3.0.0-rc.2':
+    resolution: {integrity: sha512-qEZAB5jYs7/LGI8fC4XiAl9jvJLaeRR+64YUw3FagxOUo+a8p52cNvMaB8lxOan/FLgzdaLHCt67UIgEloyppQ==}
     engines: {node: '>=22.13'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@automerge/automerge-repo-subduction-network-websocket@3.0.0-rc.1':
-    resolution: {integrity: sha512-b4/GcM4QsehJ+jTRYUknhsjEtIDcFNAW3we0/0Rw5NfdrFtl8rBGRSL6Sy8f+U8VDtNtGmNfy8CXWk7P/G3/AA==}
+  '@automerge/automerge-repo-subduction-network-websocket@3.0.0-rc.2':
+    resolution: {integrity: sha512-kToKUmyDqgLh9HPiEcAPuvydTydJsT9F8Z7D/reIz+M5F8xkn/4CmaZESTO6le6t618KOYOfFhrAZm8cxDzfNA==}
     engines: {node: '>=22.13'}
     peerDependencies:
-      '@automerge/automerge-repo': 3.0.0-rc.1
-      '@automerge/automerge-repo-subduction': 3.0.0-rc.1
+      '@automerge/automerge-repo': 3.0.0-rc.2
+      '@automerge/automerge-repo-subduction': 3.0.0-rc.2
 
-  '@automerge/automerge-repo-subduction-storage-indexeddb@3.0.0-rc.1':
-    resolution: {integrity: sha512-VMy6dREF6raR2V+9kWjudEsHFqoDtQCpUfLTjeCRfZyfwoSMb9GyQXMTNxJlkSzTCHy1FKvpEi9EbskUIwOODA==}
+  '@automerge/automerge-repo-subduction-storage-indexeddb@3.0.0-rc.2':
+    resolution: {integrity: sha512-H/2apIWh3ZWH8peeuslJ5Ai7d1Vyf6R1GBZ19spCoEwMBXDXX3RcgIns9xDrGIaXnmW5N0eDnIUkiqCiTniVXw==}
     engines: {node: '>=22.13'}
     peerDependencies:
-      '@automerge/automerge-repo-subduction': 3.0.0-rc.1
+      '@automerge/automerge-repo-subduction': 3.0.0-rc.2
 
-  '@automerge/automerge-repo-subduction@3.0.0-rc.1':
-    resolution: {integrity: sha512-I3kPMXB6pEeLcStGfTgSPMOsKbZSAZ3I6UIoYtuKd2GpTfhq3U8eK8xGEiHEPiC0rYc/TuacVid6OhoS/MgwlQ==}
+  '@automerge/automerge-repo-subduction@3.0.0-rc.2':
+    resolution: {integrity: sha512-C9SzhcIgKsORGBwid1mh3Eg3f51KJVkGW9ZN5Bh+dVNXpxkiaGPePZ5klUWNAHUJs4kYsrl10qiSKNMx9NQdLg==}
     engines: {node: '>=22.13'}
 
-  '@automerge/automerge-repo@3.0.0-rc.1':
-    resolution: {integrity: sha512-FvLLLOn+gkmioNirxZbERadIn8u9bV6NWOgcYsf/xZd/ddLeaZ5V+VWSq9oFRTtvGGmaNoKI+h5l++4KC15/Bg==}
+  '@automerge/automerge-repo@3.0.0-rc.2':
+    resolution: {integrity: sha512-5tpZ+H2oohUXgBcF1SoGBw1rj/C0QtfzYBJqBw7oDlDSvMisvZxOYOC8G33SaY7kG8UM2VgTbOUSSRoEoRi0Jw==}
     engines: {node: '>=22.13'}
 
   '@automerge/automerge@3.5.0':
     resolution: {integrity: sha512-ejbqJWfXWM2QbTcUK/5ugYiQiyOP7LYVAp/RuSvthCc07oek0FClMxEuouuhjrLjVPDSI34RP1ftGc45PF7WRA==}
 
-  '@automerge/react@3.0.0-rc.1':
-    resolution: {integrity: sha512-/bqeLWBJeqJpaUikskCcMJhaOn7Zoxhvp3RZdc1bgQMGQeXQu2RbrLBE+jP5TbAOW51D+RLqFNo6Dr5pxxPYxA==}
+  '@automerge/react@3.0.0-rc.2':
+    resolution: {integrity: sha512-9vZx5wtI1yrvAzj+XDUTjE+wLZ/OqkBi9Oa/AtDh2RhRPdolsxSRlN9AsQpkDa2K5+RK8nV1ns4RUCv+9/WGZg==}
     engines: {node: '>=22.13'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -1370,34 +1370,34 @@ packages:
 
 snapshots:
 
-  '@automerge/automerge-repo-react-hooks@3.0.0-rc.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@automerge/automerge-repo-react-hooks@3.0.0-rc.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@automerge/automerge': 3.5.0
-      '@automerge/automerge-repo': 3.0.0-rc.1
+      '@automerge/automerge-repo': 3.0.0-rc.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - supports-color
 
-  '@automerge/automerge-repo-subduction-network-websocket@3.0.0-rc.1(@automerge/automerge-repo-subduction@3.0.0-rc.1)(@automerge/automerge-repo@3.0.0-rc.1)':
+  '@automerge/automerge-repo-subduction-network-websocket@3.0.0-rc.2(@automerge/automerge-repo-subduction@3.0.0-rc.2)(@automerge/automerge-repo@3.0.0-rc.2)':
     dependencies:
-      '@automerge/automerge-repo': 3.0.0-rc.1
-      '@automerge/automerge-repo-subduction': 3.0.0-rc.1
+      '@automerge/automerge-repo': 3.0.0-rc.2
+      '@automerge/automerge-repo-subduction': 3.0.0-rc.2
       '@automerge/subduction': 0.29.0-automerge-repo-niceties.1
 
-  '@automerge/automerge-repo-subduction-storage-indexeddb@3.0.0-rc.1(@automerge/automerge-repo-subduction@3.0.0-rc.1)':
+  '@automerge/automerge-repo-subduction-storage-indexeddb@3.0.0-rc.2(@automerge/automerge-repo-subduction@3.0.0-rc.2)':
     dependencies:
-      '@automerge/automerge-repo-subduction': 3.0.0-rc.1
+      '@automerge/automerge-repo-subduction': 3.0.0-rc.2
 
-  '@automerge/automerge-repo-subduction@3.0.0-rc.1':
+  '@automerge/automerge-repo-subduction@3.0.0-rc.2':
     dependencies:
-      '@automerge/automerge-repo': 3.0.0-rc.1
+      '@automerge/automerge-repo': 3.0.0-rc.2
       '@automerge/subduction': 0.29.0-automerge-repo-niceties.1
       cbor-x: 1.6.9
     transitivePeerDependencies:
       - supports-color
 
-  '@automerge/automerge-repo@3.0.0-rc.1':
+  '@automerge/automerge-repo@3.0.0-rc.2':
     dependencies:
       '@automerge/automerge': 3.5.0
       bs58check: 4.0.0
@@ -1409,10 +1409,10 @@ snapshots:
 
   '@automerge/automerge@3.5.0': {}
 
-  '@automerge/react@3.0.0-rc.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@automerge/react@3.0.0-rc.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@automerge/automerge-repo': 3.0.0-rc.1
-      '@automerge/automerge-repo-react-hooks': 3.0.0-rc.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@automerge/automerge-repo': 3.0.0-rc.2
+      '@automerge/automerge-repo-react-hooks': 3.0.0-rc.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:

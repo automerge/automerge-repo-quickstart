@@ -2,7 +2,7 @@
 
 This is an example [local-first](https://www.inkandswitch.com/local-first) app using [Automerge](https://automerge.org).
 
-It uses the Automerge Repo v3 pre-release (`3.0.0-rc.1`), which is not yet ready for production.
+It uses the latest Automerge Repo v3 pre-release, which is not yet ready for production.
 
 It demonstrates:
 - Modeling data as Automerge `Document`s
