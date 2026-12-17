@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type React from "react";
 import { type AutomergeUrl, isValidAutomergeUrl } from "@automerge/react";
 import { setRootDocUrl } from "../rootDoc";
 
@@ -10,9 +11,16 @@ export const SyncControls: React.FC<SyncControlsProps> = ({ docUrl }) => {
   const [showImportDialog, setShowImportDialog] = useState(false);
   const [importUrl, setImportUrl] = useState("");
   const [error, setError] = useState("");
+  const [copyMessage, setCopyMessage] = useState("");
 
-  const handleExport = () => {
-    navigator.clipboard.writeText(docUrl);
+  const handleExport = async () => {
+    try {
+      await navigator.clipboard.writeText(docUrl);
+      setCopyMessage("Copied!");
+    } catch {
+      setCopyMessage("Couldn't copy");
+    }
+    setTimeout(() => setCopyMessage(""), 2000);
   };
 
   const handleImport = () => {
@@ -33,7 +41,9 @@ export const SyncControls: React.FC<SyncControlsProps> = ({ docUrl }) => {
 
   return (
     <div className="sync-controls">
-      <button onClick={handleExport}>Copy account token</button>
+      <button onClick={handleExport}>
+        {copyMessage || "Copy account token"}
+      </button>
       <button onClick={() => setShowImportDialog(true)}>
         Import account token
       </button>

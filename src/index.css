@@ -107,7 +107,7 @@ footer {
 .document-list {
     width: 300px;
     flex-shrink: 0;
-    border-right: 1px solid var(--primary);
+    border-right: 1px solid var(--pico-primary);
     padding-right: 1rem;
 }
 
@@ -132,7 +132,7 @@ footer {
 dialog {
     padding: 1rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--primary);
+    border: 1px solid var(--pico-primary);
 }
 
 dialog article {

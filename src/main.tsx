@@ -23,7 +23,12 @@ const root = ReactDOM.createRoot(document.getElementById("root")!);
 root.render(<div>Loading your account...</div>);
 
 // Either find or create the root document
-window.handle = await getOrCreateRoot(repo);
+try {
+  window.handle = await getOrCreateRoot(repo);
+} catch (error) {
+  root.render(<div>Couldn't load your account: {String(error)}</div>);
+  throw error;
+}
 
 root.render(
   <React.StrictMode>

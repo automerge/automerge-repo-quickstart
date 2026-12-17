@@ -9,10 +9,7 @@ import { SyncControls } from "./SyncControls";
 function App({ docUrl }: { docUrl: AutomergeUrl }) {
   const [hash, setHash] = useHash();
   const cleanHash = hash.slice(1); // Remove the leading '#'
-  const selectedDocUrl =
-    cleanHash && isValidAutomergeUrl(cleanHash)
-      ? (cleanHash as AutomergeUrl)
-      : null;
+  const selectedDocUrl = isValidAutomergeUrl(cleanHash) ? cleanHash : null;
 
   return (
     <>
@@ -24,19 +21,11 @@ function App({ docUrl }: { docUrl: AutomergeUrl }) {
       </header>
 
       <main>
-        <div className="document-list">
-          <DocumentList
-            docUrl={docUrl}
-            onSelectDocument={(url) => {
-              if (url) {
-                setHash(url);
-              } else {
-                setHash("");
-              }
-            }}
-            selectedDocument={selectedDocUrl}
-          />
-        </div>
+        <DocumentList
+          docUrl={docUrl}
+          onSelectDocument={(url) => setHash(url ?? "")}
+          selectedDocument={selectedDocUrl}
+        />
         <div className="task-list">
           {selectedDocUrl ? <TaskList docUrl={selectedDocUrl} /> : null}
         </div>

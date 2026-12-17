@@ -14,10 +14,19 @@ export const setRootDocUrl = (url: AutomergeUrl): void => {
 // document isn't available yet, e.g. because it hasn't reached the server.
 const waitForDocument = <T>(repo: Repo, url: AutomergeUrl) =>
   new Promise<DocHandle<T>>((resolve, reject) => {
-    repo.query<T>(url).subscribe((state) => {
+    let settled = false;
+    let unsubscribe: (() => void) | undefined = undefined;
+    unsubscribe = repo.query<T>(url).subscribe((state) => {
+      if (settled) return;
+      if (state.status === "loading" || state.status === "unavailable") return;
+      settled = true;
+      // Undefined if this is the first call, which runs before `subscribe` returns
+      unsubscribe?.();
       if (state.status === "ready") resolve(state.handle);
-      if (state.status === "failed") reject(state.error);
+      else if (state.status === "failed") reject(state.error);
+      else reject(new Error(`Document is ${state.status}`));
     });
+    if (settled) unsubscribe();
   });
 
 export const getOrCreateRoot = async (repo: Repo) => {
