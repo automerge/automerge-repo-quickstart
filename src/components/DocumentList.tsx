@@ -53,7 +53,7 @@ export const DocumentList: React.FC<{
 const DocumentTitle: React.FC<{ docUrl: AutomergeUrl }> = ({ docUrl }) => {
   const [doc] = useDocument<TaskList>(docUrl, { suspense: true });
 
-  // Get the first task's title or use a default
+  // Use the task list's title or a default
   const title = doc.title || "Untitled Task List";
   return <div>{title}</div>;
 };

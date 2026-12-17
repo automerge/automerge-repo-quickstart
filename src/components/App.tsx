@@ -1,5 +1,7 @@
 import automergeLogo from "/automerge.png";
 import "@picocss/pico/css/pico.min.css";
+import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import { isValidAutomergeUrl, type AutomergeUrl } from "@automerge/react";
 import { TaskList } from "./TaskList";
 import { DocumentList } from "./DocumentList";
@@ -20,16 +22,29 @@ function App({ docUrl }: { docUrl: AutomergeUrl }) {
         </h1>
       </header>
 
-      <main>
-        <DocumentList
-          docUrl={docUrl}
-          onSelectDocument={(url) => setHash(url ?? "")}
-          selectedDocument={selectedDocUrl}
-        />
-        <div className="task-list">
-          {selectedDocUrl ? <TaskList docUrl={selectedDocUrl} /> : null}
-        </div>
-      </main>
+      {/* Only the documents are inside the error boundary, so the account
+          buttons in the footer still work if a document fails to load */}
+      <ErrorBoundary
+        fallback={
+          <div>
+            Couldn't load a document.{" "}
+            <button onClick={() => window.location.reload()}>Reload</button>
+          </div>
+        }
+      >
+        <Suspense fallback={<div>Loading a document...</div>}>
+          <main>
+            <DocumentList
+              docUrl={docUrl}
+              onSelectDocument={(url) => setHash(url ?? "")}
+              selectedDocument={selectedDocUrl}
+            />
+            <div className="task-list">
+              {selectedDocUrl ? <TaskList docUrl={selectedDocUrl} /> : null}
+            </div>
+          </main>
+        </Suspense>
+      </ErrorBoundary>
 
       <footer>
         <SyncControls docUrl={docUrl} />
