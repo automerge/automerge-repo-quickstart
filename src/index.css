@@ -86,6 +86,7 @@ main {
     display: flex;
     gap: 2rem;
     flex-grow: 1;
+    padding-bottom: 2rem;
 }
 
 header {
@@ -107,7 +108,7 @@ footer {
 .document-list {
     width: 300px;
     flex-shrink: 0;
-    border-right: 1px solid var(--primary);
+    border-right: 1px solid var(--pico-primary);
     padding-right: 1rem;
 }
 
@@ -123,6 +124,7 @@ footer {
     display: flex;
     gap: 1rem;
     margin-left: auto;
+    margin-bottom: 1.5rem;
 }
 
 .sync-controls button {
@@ -132,7 +134,7 @@ footer {
 dialog {
     padding: 1rem;
     border-radius: 0.5rem;
-    border: 1px solid var(--primary);
+    border: 1px solid var(--pico-primary);
 }
 
 dialog article {
@@ -168,14 +170,6 @@ dialog footer button {
 
 .task input {
     margin: 0;
-}
-
-.task input[type="text"] {
-    background-color: var(--pico-secondary-background);
-}
-
-.task input[type="checkbox"]:not(:checked) {
-    background-color: var(--pico-secondary-background);
 }
 
 /**

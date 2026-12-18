@@ -1,0 +1,34 @@
+# Checks that every tutorial step builds, and that the tutorial ends at main
+name: Check tutorial
+
+on:
+  push:
+    branches: ['main', 'tutorial']
+  pull_request:
+    branches: ['main']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # The script needs the tutorial branch and its tags
+          fetch-depth: 0
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - name: Check tutorial steps
+        # Pushes to tutorial may be ahead of main while a change is in progress,
+        # so only compare with main for main and its PRs
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/tutorial" ]; then
+            scripts/check-tutorial.sh origin/tutorial
+          else
+            scripts/check-tutorial.sh origin/tutorial HEAD
+          fi

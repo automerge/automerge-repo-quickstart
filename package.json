@@ -6,26 +6,34 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint . --max-warnings 0",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@automerge/react": "^2.0.0",
-    "@picocss/pico": "^2.0.6",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-use": "^17.6.0",
-    "vite-plugin-wasm": "^3.3.0"
+    "@automerge/automerge-repo-subduction": "3.0.0-rc.2",
+    "@automerge/automerge-repo-subduction-network-websocket": "3.0.0-rc.2",
+    "@automerge/automerge-repo-subduction-storage-indexeddb": "3.0.0-rc.2",
+    "@automerge/react": "3.0.0-rc.2",
+    "@automerge/subduction": "0.29.0-automerge-repo-niceties.1",
+    "@picocss/pico": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.7",
+    "react-use": "^17.6.1"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.3",
-    "eslint": "^8.45.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.3",
-    "typescript": "^5.2",
-    "typescript-eslint": "^7.3.1",
-    "vite": "^5"
-  }
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "~8.4.2",
+    "vite-plugin-wasm": "^3.6.0"
+  },
+  "packageManager": "pnpm@12.29.0"
 }

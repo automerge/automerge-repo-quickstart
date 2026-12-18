@@ -1,47 +1,27 @@
-import React, { Suspense } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./components/App.tsx";
 import "./index.css";
 
-import {
-  Repo,
-  BroadcastChannelNetworkAdapter,
-  WebSocketClientAdapter,
-  IndexedDBStorageAdapter,
-  RepoContext,
-  DocHandle,
-} from "@automerge/react";
-import { getOrCreateRoot, RootDocument } from "./rootDoc.ts";
-
-const repo = new Repo({
-  network: [
-    new BroadcastChannelNetworkAdapter(),
-    new WebSocketClientAdapter("wss://sync.automerge.org"),
-  ],
-  storage: new IndexedDBStorageAdapter(),
-});
+import { repo, RepoProvider } from "./repo.ts";
+import { getOrCreateRoot } from "./rootDoc.ts";
 
 // Add the repo to the global window object so it can be accessed in the browser console
 // This is useful for debugging and testing purposes.
 declare global {
   interface Window {
-    repo: Repo;
-    // We also add the handle to the global window object for debugging
-    handle: DocHandle<RootDocument>;
+    repo: typeof repo;
   }
 }
 window.repo = repo;
 
-// Depending if we have an AutomergeUrl, either find or create the document
-const rootDocUrl = getOrCreateRoot(repo);
-window.handle = await repo.find(rootDocUrl);
+// Either find or create the root document
+const rootDocUrl = await getOrCreateRoot(repo);
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Suspense fallback={<div>Loading a document...</div>}>
-      <RepoContext.Provider value={repo}>
-        <App docUrl={window.handle.url} />
-      </RepoContext.Provider>
-    </Suspense>
+    <RepoProvider value={repo}>
+      <App docUrl={rootDocUrl} />
+    </RepoProvider>
   </React.StrictMode>,
 );

@@ -1,5 +1,7 @@
 import automergeLogo from "/automerge.png";
 import "@picocss/pico/css/pico.min.css";
+import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import { isValidAutomergeUrl, type AutomergeUrl } from "@automerge/react";
 import { TaskList } from "./TaskList";
 import { DocumentList } from "./DocumentList";
@@ -9,10 +11,7 @@ import { SyncControls } from "./SyncControls";
 function App({ docUrl }: { docUrl: AutomergeUrl }) {
   const [hash, setHash] = useHash();
   const cleanHash = hash.slice(1); // Remove the leading '#'
-  const selectedDocUrl =
-    cleanHash && isValidAutomergeUrl(cleanHash)
-      ? (cleanHash as AutomergeUrl)
-      : null;
+  const selectedDocUrl = isValidAutomergeUrl(cleanHash) ? cleanHash : null;
 
   return (
     <>
@@ -23,24 +22,29 @@ function App({ docUrl }: { docUrl: AutomergeUrl }) {
         </h1>
       </header>
 
-      <main>
-        <div className="document-list">
-          <DocumentList
-            docUrl={docUrl}
-            onSelectDocument={(url) => {
-              if (url) {
-                setHash(url);
-              } else {
-                setHash("");
-              }
-            }}
-            selectedDocument={selectedDocUrl}
-          />
-        </div>
-        <div className="task-list">
-          {selectedDocUrl ? <TaskList docUrl={selectedDocUrl} /> : null}
-        </div>
-      </main>
+      {/* Only the documents are inside these boundaries, so the rest of the
+          page still shows while they load or if they fail */}
+      <ErrorBoundary
+        fallback={
+          <div>
+            Couldn't load a document.{" "}
+            <button onClick={() => window.location.reload()}>Reload</button>
+          </div>
+        }
+      >
+        <Suspense fallback={<div>Loading a document...</div>}>
+          <main>
+            <DocumentList
+              docUrl={docUrl}
+              onSelectDocument={(url) => setHash(url ?? "")}
+              selectedDocument={selectedDocUrl}
+            />
+            <div className="task-list">
+              {selectedDocUrl ? <TaskList docUrl={selectedDocUrl} /> : null}
+            </div>
+          </main>
+        </Suspense>
+      </ErrorBoundary>
 
       <footer>
         <SyncControls docUrl={docUrl} />

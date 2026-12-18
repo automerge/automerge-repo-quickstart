@@ -1,4 +1,4 @@
-import { AutomergeUrl, Repo } from "@automerge/react";
+import type { AutomergeUrl, Repo } from "@automerge/react";
 
 const ROOT_DOC_URL_KEY = "root-doc-url";
 
@@ -10,15 +10,15 @@ export const setRootDocUrl = (url: AutomergeUrl): void => {
   localStorage.setItem(ROOT_DOC_URL_KEY, url);
 };
 
-export const getOrCreateRoot = (repo: Repo): AutomergeUrl => {
+export const getOrCreateRoot = async (repo: Repo): Promise<AutomergeUrl> => {
   // Check if we already have a root document
-  const existingId = localStorage.getItem(ROOT_DOC_URL_KEY);
-  if (existingId) {
-    return existingId as AutomergeUrl;
+  const existingUrl = localStorage.getItem(ROOT_DOC_URL_KEY);
+  if (existingUrl) {
+    return existingUrl as AutomergeUrl;
   }
 
-  // Otherwise create one and (synchronously) store it
-  const root = repo.create<RootDocument>({ taskLists: [] });
+  // Otherwise create one and store its URL
+  const root = await repo.create<RootDocument>({ taskLists: [] });
   localStorage.setItem(ROOT_DOC_URL_KEY, root.url);
   return root.url;
 };

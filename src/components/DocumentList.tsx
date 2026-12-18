@@ -1,15 +1,20 @@
-import React from "react";
-import { useDocument, AutomergeUrl, useRepo } from "@automerge/react";
-import { initTaskList, TaskList } from "./TaskList";
-
-import { RootDocument } from "../rootDoc";
 import { useEffect } from "react";
+import type { AutomergeUrl } from "@automerge/react";
+import { useDocument, useRepo } from "../repo";
+import type { RootDocument } from "../rootDoc";
+import { initTaskList, type TaskList } from "./TaskList";
 
-export const DocumentList: React.FC<{
+type DocumentListProps = {
   docUrl: AutomergeUrl;
   selectedDocument: AutomergeUrl | null;
   onSelectDocument: (docUrl: AutomergeUrl | null) => void;
-}> = ({ docUrl, selectedDocument, onSelectDocument }) => {
+};
+
+export function DocumentList({
+  docUrl,
+  selectedDocument,
+  onSelectDocument,
+}: DocumentListProps) {
   const repo = useRepo();
   const [doc, changeDoc] = useDocument<RootDocument>(docUrl, {
     suspense: true,
@@ -24,9 +29,9 @@ export const DocumentList: React.FC<{
     });
   }, [selectedDocument, changeDoc]);
 
-  const handleNewDocument = () => {
-    const newTaskList = repo.create<TaskList>(initTaskList());
-    changeDoc((d) => d.taskLists.push(newTaskList.url));
+  const handleNewDocument = async () => {
+    const newTaskList = await repo.create<TaskList>(initTaskList());
+    await changeDoc((d) => d.taskLists.push(newTaskList.url));
     onSelectDocument(newTaskList.url);
   };
 
@@ -46,13 +51,13 @@ export const DocumentList: React.FC<{
       <button onClick={handleNewDocument}>+ Task List</button>
     </div>
   );
-};
+}
 
 // Component to display document title
-const DocumentTitle: React.FC<{ docUrl: AutomergeUrl }> = ({ docUrl }) => {
+function DocumentTitle({ docUrl }: { docUrl: AutomergeUrl }) {
   const [doc] = useDocument<TaskList>(docUrl, { suspense: true });
 
-  // Get the first task's title or use a default
+  // Use the task list's title or a default
   const title = doc.title || "Untitled Task List";
   return <div>{title}</div>;
-};
+}
